@@ -28,13 +28,10 @@ uber-fare-prediction/
 │   ├── app.py
 │   ├── requirements.txt
 │   ├── task_3_test.ipynb
-│   ├── uber_fare_model.joblib          # Tracked via Git LFS
-│   ├── .gitattributes
 │   ├── templates/
 │   │   └── index.html
 │   └── README.md
 │
-├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
@@ -57,23 +54,21 @@ uber-fare-prediction/
 | **Tuned Random Forest** | **1.6465** | **3.4732** | **0.8671** |
 
 ### 3. Model Deployment (`03_deployment/`)
-- Built a **Flask** web interface (`app.py` + `templates/index.html`) serving the serialized Scikit-learn pipeline (`uber_fare_model.joblib`, tracked with Git LFS).
+- Built a **Flask** web interface (`app.py` + `templates/index.html`) serving the serialized Scikit-learn pipeline (`uber_fare_model.joblib`, ~197 MB, automatically downloaded on first run from the [`uber-fare-prediction-deployment`](https://github.com/mo7amed3ali/uber-fare-prediction-deployment) repository).
 - Accepts 20 trip, weather, traffic, temporal, and geospatial/airport-distance features and returns real-time fare predictions.
 
 ---
 
 ## Running the Web App Locally
 
-> **Prerequisite:** Make sure [Git LFS](https://git-lfs.com/) is installed before cloning so the trained model (`uber_fare_model.joblib`) is downloaded properly.
-
 ```bash
-git lfs install
 git clone https://github.com/mo7amed3ali/uber-fare-prediction.git
 cd uber-fare-prediction/03_deployment
-git lfs pull
 pip install -r requirements.txt
 python app.py
 ```
+
+> **Note:** On the first startup, `app.py` automatically downloads `uber_fare_model.joblib` (~197 MB) from [`uber-fare-prediction-deployment`](https://github.com/mo7amed3ali/uber-fare-prediction-deployment) into `03_deployment/` if it is not already present.
 
 Then open:
 

@@ -19,3 +19,7 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Downloaded model artifact (fetched automatically by 03_deployment/app.py)
+uber_fare_model.joblib
+*.joblib.tmp
